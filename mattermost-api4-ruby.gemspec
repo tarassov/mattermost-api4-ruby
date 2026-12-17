@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name          = "mattermost-api4-ruby"
-  spec.version       = "0.0.13"
+  spec.version       = "0.0.14"
   spec.authors       = ["Takayuki Maruyama"]
   spec.email         = ["bis5.wsys@gmail.com"]
 
@@ -16,14 +16,15 @@ Gem::Specification.new do |spec|
   spec.bindir        = "exe"
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
+  spec.required_ruby_version = ">= 3.0"
 
   spec.add_development_dependency "bundler", "~> 2.3"
-  spec.add_development_dependency "rake", "~> 10.0"
+  spec.add_development_dependency "rake", "~> 13.0"
   spec.add_development_dependency "rspec", "~> 3.0"
   spec.add_development_dependency "github_changelog_generator"
 
-  spec.add_dependency "faraday", "~> 2.0"
-  spec.add_dependency "faye-websocket", "~> 0.10"
+  spec.add_dependency "faraday", "~> 2.15", ">= 2.15.1"
+  spec.add_dependency "faye-websocket", "~> 0.12"
   spec.add_dependency "event_emitter", "~> 0.2"
 
 end

@@ -78,7 +78,7 @@ module Mattermost
 		def connect_internal
 			@seq = 0
 			mm_ws = self
-			@client = Faye::WebSocket::Client.new(@url.gsub(/^http(s?):/, 'ws\1:'), {}, { :headers => {
+			@client = Faye::WebSocket::Client.new(@url.gsub(/^http(s?):/, 'ws\1:'), nil, { :headers => {
 				'Authorization' => "Bearer #{@token}"
 			}})
 			@client.on :open do |e|

@@ -1,5 +1,11 @@
 # Change Log
 
+## v0.0.14
+
+- Correct REST and WebSocket URLs for servers installed under a subdirectory.
+- Require Ruby 3.0+, Faraday 2.15.1+, and faye-websocket 0.12+.
+- Update the development dependency to Rake 13.
+
 ## [v0.0.10](https://github.com/maruTA-bis5/mattermost-api4-ruby/tree/v0.0.10) (2019-01-26)
 [Full Changelog](https://github.com/maruTA-bis5/mattermost-api4-ruby/compare/v0.0.9...v0.0.10)
 

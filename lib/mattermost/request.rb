@@ -45,7 +45,7 @@ module Mattermost
 		end
 
 		def api(path)
-			"#{subdir}/api/v4#{path}"
+			"#{subdir.to_s.sub(%r{/+\z}, '')}/api/v4#{path}"
 		end
 
 	end

@@ -4,6 +4,8 @@ Mattermost API v4 client for ruby
 
 ## Installation
 
+Requires Ruby 3.0 or later.
+
 Add this line to your application's Gemfile:
 
 ```ruby
@@ -20,7 +22,11 @@ Or install it yourself as:
 
 ## Usage
 
-TODO: Write usage instructions here
+The client uses API v4 for REST and WebSocket connections.
+
+```ruby
+client = Mattermost.new_client('https://mattermost.example.com')
+```
 
 an example using ruby mattermost api : https://gist.github.com/mqu/7a918ed76a4af5e698fdb5da71553187
 

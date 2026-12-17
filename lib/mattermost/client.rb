@@ -1,3 +1,4 @@
+require 'uri'
 require_relative 'endpoint'
 require_relative 'request'
 require_relative 'websocket_client'
@@ -10,10 +11,9 @@ module Mattermost
 		include Mattermost::Request
 
 		attr_accessor :server, :subdir, :token, :headers
-
 		# *DEPRECATED* I'll remove this method soon
 		def base_uri
-			"#{server}/api/v4"
+			URI.join(server, api('')).to_s
 		end
 		deprecate :base_uri, :none, 2018, 1
 
@@ -46,7 +46,8 @@ module Mattermost
 
 		def connect_websocket
 			# TODO raise exception then connected? == false
-			@ws_client = WebSocketClient.new "#{base_uri}/websocket", token, {:headers => self.headers}
+			url = URI.join(server, api('/websocket')).to_s
+			@ws_client = WebSocketClient.new url, token, {:headers => self.headers}
 			yield @ws_client if block_given?
 			@ws_client
 		end
